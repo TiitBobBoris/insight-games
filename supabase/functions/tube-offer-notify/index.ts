@@ -63,7 +63,8 @@ const DEFAULT_ITEMS: Item[] = [
   { title: 'Ehitusloa taotlus ja menetlus', amount: 850, detail: 'Taotluse esitamine ehitisregistris, suhtlus omavalitsusega ja menetluse käigus küsitud parandused.' },
 ];
 let ITEMS: Item[] = DEFAULT_ITEMS;
-const SURCHARGE_TITLE = 'Lisatasu: Tallinn, Tartu, Pärnu ja Viimsi';
+// Lisatasu käib omavalitsuse, mitte maakonna järgi (pesa_regions: Tallinn, Tartu linn, Pärnu linn, Viimsi vald). Tiit 11.12.2026.
+const SURCHARGE_TITLE = 'Lisatasu: Tallinn, Tartu linn, Pärnu linn ja Viimsi vald';
 const SURCHARGE_DETAIL = 'Nendes omavalitsustes on ehitusloa menetlus mahukam ja nõudeid rohkem.';
 const NOT_INCLUDED = 'Geodeetiline alusplaan, ehitusgeoloogia, konstruktsioonide ja tehnosüsteemide (eriosade) projektid, riigilõiv ning maja ehitus. Aitame leida ehitaja ja soovitame sobivaid partnereid.';
 
@@ -97,8 +98,8 @@ function buildQuote(r: Row, tier: Quote['tier'], prices: Price[], validDays: num
 
 function reviewReasons(r: Row, q: Quote): string[] {
   const out: string[] = [];
-  // Kui krundi asukohta ei õnnestu määrata, ei peata: pakkumine läheb tavahinnaga (väljaspool Tallinnat, Tartut,
-  // Pärnut ja Viimsit) ning kirjas on märkus linnade lisatasu kohta (vt surchargeNote). Tiidu otsus 17.11.2026.
+  // Kui krundi asukohta ei õnnestu määrata, ei peata: pakkumine läheb tavahinnaga (väljaspool Tallinnat, Tartu linna,
+  // Pärnu linna ja Viimsi valda) ning kirjas on märkus lisatasu kohta (vt surchargeNote). Tiidu otsus 17.11.2026.
   if (r.plot_status === 'Krunt on olemas' && r.planning === 'Ei ole') out.push('detailplaneeringut ega projekteerimistingimusi pole – võib vajada projekteerimistingimuste taotlust');
   if (/korrus|kelder|teine maja|kaks maja|2 maja|abihoone|garaa|laienda|suurem|saun.*eraldi|kortermaja|paarismaja/i.test(r.notes || ''))
     out.push('erisoovides on suurem muudatus');
@@ -157,7 +158,7 @@ function breakdown(q: Quote) {
 }
 const surchargeNote = (q: Quote) => {
   const d = q.lines[0] ? q.lines[0].surcharge - q.lines[0].standard : 0;
-  return q.tier === 'unknown' && d > 0 ? `Hind kehtib krundile väljaspool Tallinnat, Tartut, Pärnut ja Viimsit. Nendes omavalitsustes on hind ${eur(d)} kõrgem.` : '';
+  return q.tier === 'unknown' && d > 0 ? `Hind kehtib krundile väljaspool Tallinnat, Tartu linna, Pärnu linna ja Viimsi valda. Nendes omavalitsustes on hind ${eur(d)} kõrgem.` : '';
 };
 
 function offerHtml(r: Row, q: Quote, booking: string) {
