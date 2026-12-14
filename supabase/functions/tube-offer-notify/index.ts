@@ -572,7 +572,7 @@ Deno.serve(async (req) => {
       ...(await pdfAttach('Pesa-maja-pakkumine.pdf', r, q)),
       headers: { 'List-Unsubscribe': `<${FN_URL}?a=unsubscribe&t=${r.token}>` },
     });
-    await sb.from('tube_offer_requests').update({ status: 'offer_sent', offer_sent_at: new Date().toISOString(), review_reason: null }).eq('id', r.id);
+    await sb.from('tube_offer_requests').update({ status: 'offer_sent', offer_sent_at: new Date().toISOString() }).eq('id', r.id);
   }
 
   // --- GET: kinnitamine ja loobumine
